@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Premium Móvil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Mis Registros</h1>
+            <p>Gestiona tus datos con estilo</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button id="tab-form" class="tab-btn active">Nuevo</button>
+            <button id="tab-list" class="tab-btn">Lista</button>
+            <button id="tab-config" class="tab-btn">Diseño</button>
+        </nav>
+
+        <section id="builder-view" class="view">
+            <div class="glass-card">
+                <h2>Campos del Formulario</h2>
+                <div id="fields-list" class="fields-editor">
+                    <!-- Dynamic fields will be listed here -->
+                </div>
+                <div class="add-field-group">
+                    <input type="text" id="new-field-name" placeholder="Nombre del campo (ej. Dirección)">
+                    <select id="new-field-type">
+                        <option value="text">Texto Corto</option>
+                        <option value="email">Email</option>
+                        <option value="tel">Teléfono</option>
+                        <option value="textarea">Texto Largo</option>
+                    </select>
+                    <button id="add-field-btn" class="primary-btn">Añadir Campo</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="form-view" class="view active">
+            <div class="glass-card">
+                <form id="dynamic-form">
+                    <input type="hidden" id="edit-id">
+                    <div id="form-fields-container">
+                        <!-- Dynamic inputs based on builder will appear here -->
+                    </div>
+                    <button type="submit" id="submit-btn" class="primary-btn">Guardar Datos</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="list-view" class="view">
+            <div class="list-actions">
+                <button id="delete-all" class="secondary-btn delete-all-btn">
+                    <span class="icon">🗑️</span> Borrar Todo
+                </button>
+                <button id="export-excel" class="secondary-btn">
+                    <span class="icon">📊</span> Exportar a Excel
+                </button>
+            </div>
+            <div id="records-container" class="records-grid">
+                <!-- Records will be injected here -->
+                <div class="empty-state">
+                    <p>No hay registros guardados aún.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
